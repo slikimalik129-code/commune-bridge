@@ -1,20 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useState } from "react";
 
 const links = [
   { name: "Dashboard", href: "/dashboard", emoji: "🏠" },
+  { name: "Register", href: "/register", emoji: "📝" },
+
+  { name: "Customer Portal", href: "/dashboard/customer", emoji: "👤" },
+  { name: "Business Portal", href: "/dashboard/business", emoji: "🏪" },
+  { name: "Landlord Portal", href: "/dashboard/landlord", emoji: "🏠" },
+  { name: "Driver Portal", href: "/dashboard/driver", emoji: "🚖" },
+
   { name: "AI Assistant", href: "/dashboard/assistant", emoji: "🤖" },
   { name: "Ride Services", href: "/dashboard/ride", emoji: "🚖" },
   { name: "Food Delivery", href: "/dashboard/food", emoji: "🍔" },
   { name: "Rentals", href: "/dashboard/rentals", emoji: "🏘" },
+  { name: "Marketplace", href: "/dashboard/shopping", emoji: "🛒" },
   { name: "Emergency", href: "/dashboard/emergency", emoji: "🚨" },
   { name: "Accessibility", href: "/dashboard/accessibility", emoji: "♿" },
   { name: "Translation", href: "/dashboard/translation", emoji: "🌍" },
-  { name: "Marketplace", href: "/dashboard/shopping", emoji: "🛒" },
-  { name: "Settings", href: "/dashboard/settings", emoji: "⚙" },
+  { name: "Settings", href: "/dashboard/settings", emoji: "⚙️" },
 ];
 
 export default function Sidebar() {
@@ -65,13 +73,20 @@ export default function Sidebar() {
           </button>
         </div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: -30 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-4xl font-extrabold text-cyan-400 mb-12"
-        >
-          Commune Bridge
-        </motion.h1>
+       <motion.div
+  initial={{ opacity: 0, y: -20 }}
+  animate={{ opacity: 1, y: 0 }}
+  className="flex justify-center mb-10"
+>
+  <Image
+  src="/logo.png"
+  alt="Commune Bridge"
+  width={280}
+  height={280}
+  priority
+  className="w-full max-w-[260px] h-auto"
+/>
+</motion.div>
 
         <div className="flex flex-col gap-4">
           {links.map((link, index) => (

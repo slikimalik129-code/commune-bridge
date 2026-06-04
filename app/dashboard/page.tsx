@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -74,12 +75,16 @@ export default function DashboardPage() {
               Smart Community Ecosystem
             </div>
 
-            <h1 className="text-5xl md:text-8xl font-extrabold leading-tight mb-8">
-
-              Commune
-              <span className="text-cyan-400"> Bridge</span>
-
-            </h1>
+           <div className="mb-8">
+  <Image
+    src="/logo.png"
+    alt="Commune Bridge"
+    width={450}
+    height={450}
+    priority
+    className="w-full max-w-[420px] h-auto"
+  />
+</div>
 
             <p className="text-2xl text-gray-300 max-w-4xl leading-relaxed mb-12">
 
@@ -134,23 +139,23 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
 
           {[
-            {
-              value: "12K+",
-              label: "Connected Users",
-            },
-            {
-              value: "80+",
-              label: "Languages Supported",
-            },
-            {
-              value: "24/7",
-              label: "Emergency Response",
-            },
-            {
-              value: "GPS",
-              label: "Smart Navigation",
-            },
-          ].map((stat, index) => (
+  {
+    value: "12K+",
+    label: "Projected Users",
+  },
+  {
+    value: "500+",
+    label: "Businesses",
+  },
+  {
+    value: "80+",
+    label: "Languages",
+  },
+  {
+    value: "24/7",
+    label: "Emergency Support",
+  },
+].map((stat, index) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 30 }}
@@ -339,6 +344,27 @@ export default function DashboardPage() {
       </p>
 
     </div>
+
+  </div>
+
+</section>
+
+<section className="max-w-7xl mx-auto px-6 md:px-10 pb-24">
+
+  <div className="bg-white/5 border border-white/10 rounded-3xl p-10">
+
+    <h2 className="text-4xl font-bold mb-4">
+      Founder Vision
+    </h2>
+
+    <p className="text-xl text-gray-300 leading-relaxed">
+      Commune Bridge was created to connect communities through
+      accessibility, transportation, housing, emergency response,
+      local commerce and AI-powered communication.
+
+      Our vision is to build Africa's leading Smart Community
+      Super App.
+    </p>
 
   </div>
 

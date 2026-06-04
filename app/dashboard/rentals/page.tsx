@@ -1,82 +1,129 @@
-export default function RentalsPage() {
- const rentals = [
-  {
-    place: "Mbabane Apartment",
-    price: "E3,500/month",
-    contact: "+268 76202313",
-    image:
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688",
-  },
-  {
-    place: "Manzini Rooms",
-    price: "E2,000/month",
-    contact: "+268 79825519",
-    image:
-      "https://images.unsplash.com/photo-1494526585095-c41746248156",
-  },
-  {
-    place: "Matsapha House",
-    price: "E5,000/month",
-    contact: "+268 76202313",
-    image:
-      "https://images.unsplash.com/photo-1484154218962-a197022b5858",
-  },
-];
-  
+"use client";
 
+import Link from "next/link";
+
+export default function RentalsPage() {
   return (
-    <main className="min-h-screen text-white p-6 md:p-10">
+    <main className="min-h-screen text-white p-8">
 
       <div className="max-w-7xl mx-auto">
 
-        <div className="bg-gradient-to-r from-indigo-600 to-cyan-600 rounded-[40px] p-6 md:p-10 mb-10">
+        <h1 className="text-5xl font-extrabold mb-4">
+          🏘 Rentals Hub
+        </h1>
 
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-            House Rentals
-          </h1>
+        <p className="text-gray-400 text-xl mb-12">
+          Find accommodation or list your property on Commune Bridge.
+        </p>
 
-          <p className="text-xl text-gray-100">
-            Smart housing and landlord connections.
-          </p>
+        {/* USER TYPE */}
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+
+          <Link
+            href="/dashboard/landlord"
+            className="bg-white/5 border border-white/10 rounded-3xl p-10 hover:border-cyan-400 transition"
+          >
+            <div className="text-6xl mb-6">🏠</div>
+
+            <h2 className="text-3xl font-bold mb-4">
+              I Am A Landlord
+            </h2>
+
+            <p className="text-gray-400">
+              List properties, manage tenants and receive rental applications.
+            </p>
+          </Link>
+
+          <Link
+            href="/dashboard/tenant"
+            className="bg-white/5 border border-white/10 rounded-3xl p-10 hover:border-cyan-400 transition"
+          >
+            <div className="text-6xl mb-6">🔑</div>
+
+            <h2 className="text-3xl font-bold mb-4">
+              I Am A Tenant
+            </h2>
+
+            <p className="text-gray-400">
+              Search available properties and apply for rentals.
+            </p>
+          </Link>
 
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* SAMPLE PROPERTIES */}
 
-          {rentals.map((home) => (
-            <div
-              key={home.place}
-              className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[40px] overflow-hidden"
-            >
+        <h2 className="text-4xl font-bold mb-8">
+          Featured Properties
+        </h2>
 
-              <img
-  src={home.image}
-  alt={home.place}
-  className="h-48 md:h-60 w-full object-cover"
-/>
+        <div className="grid md:grid-cols-3 gap-8">
 
-              <div className="p-7">
+          <div className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1568605114967-8130f3a36994"
+              alt="House"
+              className="w-full h-60 object-cover"
+            />
 
-                <h2 className="text-3xl font-bold mb-3">
-                  {home.place}
-                </h2>
+            <div className="p-6">
+              <h3 className="text-2xl font-bold mb-2">
+                Mbabane Family Home
+              </h3>
 
-                <p className="text-cyan-400 text-2xl mb-4">
-                  {home.price}
-                </p>
+              <p className="text-gray-400 mb-4">
+                3 Bedrooms • 2 Bathrooms
+              </p>
 
-                <p className="text-gray-400 mb-6">
-                  {home.contact}
-                </p>
-
-                <button className="w-full bg-cyan-500 hover:bg-cyan-400 transition text-black py-3 rounded-2xl font-bold">
-                  View Location
-                </button>
-
-              </div>
-
+              <p className="text-cyan-400 text-xl font-bold">
+                E7,500 / month
+              </p>
             </div>
-          ))}
+          </div>
+
+          <div className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688"
+              alt="Apartment"
+              className="w-full h-60 object-cover"
+            />
+
+            <div className="p-6">
+              <h3 className="text-2xl font-bold mb-2">
+                Manzini Apartment
+              </h3>
+
+              <p className="text-gray-400 mb-4">
+                2 Bedrooms • Modern Design
+              </p>
+
+              <p className="text-cyan-400 text-xl font-bold">
+                E5,000 / month
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white/5 border border-white/10 rounded-3xl overflow-hidden">
+            <img
+              src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+              alt="Luxury Home"
+              className="w-full h-60 object-cover"
+            />
+
+            <div className="p-6">
+              <h3 className="text-2xl font-bold mb-2">
+                Ezulwini Villa
+              </h3>
+
+              <p className="text-gray-400 mb-4">
+                Luxury • 4 Bedrooms • Pool
+              </p>
+
+              <p className="text-cyan-400 text-xl font-bold">
+                E12,000 / month
+              </p>
+            </div>
+          </div>
 
         </div>
 

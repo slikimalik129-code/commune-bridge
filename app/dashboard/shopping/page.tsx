@@ -1,80 +1,46 @@
-export default function ShoppingPage() {
-  const products = [
+export default function MarketplacePage() {
+  const businesses = [
     {
-      name: "Smart Walking Stick",
-      price: "E1,200",
-      image:
-        "https://images.unsplash.com/photo-1517841905240-472988babdf9",
+      name: "Mbabane Electronics",
+      category: "Technology",
     },
     {
-      name: "Voice Assistant Earbuds",
-      price: "E850",
-      image:
-        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e",
+      name: "Ezulwini Pharmacy",
+      category: "Healthcare",
     },
     {
-      name: "Emergency Smart Watch",
-      price: "E2,000",
-      image:
-        "https://images.unsplash.com/photo-1546868871-7041f2a55e12",
+      name: "Smart Accessibility Store",
+      category: "Accessibility",
+    },
+    {
+      name: "Manzini Groceries",
+      category: "Retail",
     },
   ];
 
   return (
-    <main className="min-h-screen text-white p-6 md:p-10">
+    <main className="min-h-screen text-white p-8">
 
-      <div className="max-w-7xl mx-auto">
+      <h1 className="text-5xl font-bold mb-8">
+        🛒 Marketplace
+      </h1>
 
-        <div className="bg-gradient-to-r from-purple-600 to-cyan-600 rounded-[40px] p-6 md:p-10 mb-10">
+      <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
 
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-            Smart Marketplace
-          </h1>
+        {businesses.map((business) => (
+          <div
+            key={business.name}
+            className="bg-white/5 border border-white/10 rounded-3xl p-6"
+          >
+            <h2 className="text-2xl font-bold mb-2">
+              {business.name}
+            </h2>
 
-          <p className="text-xl text-gray-100">
-            Accessibility and smart living products.
-          </p>
-
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-          {products.map((product) => (
-            <div
-              key={product.name}
-              className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[40px] overflow-hidden"
-            >
-
-              <img
-                src={product.image}
-                alt={product.name}
-                className="h-64 w-full object-cover"
-              />
-
-              <div className="p-7">
-
-                <h2 className="text-3xl font-bold mb-4">
-                  {product.name}
-                </h2>
-
-                <div className="flex justify-between items-center">
-
-                  <span className="text-cyan-400 text-2xl font-bold">
-                    {product.price}
-                  </span>
-
-                  <button className="bg-cyan-500 hover:bg-cyan-400 transition text-black px-5 py-3 rounded-2xl font-bold">
-                    Buy
-                  </button>
-
-                </div>
-
-              </div>
-
-            </div>
-          ))}
-
-        </div>
+            <p className="text-gray-400">
+              {business.category}
+            </p>
+          </div>
+        ))}
 
       </div>
 
