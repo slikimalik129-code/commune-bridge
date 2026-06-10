@@ -138,7 +138,30 @@ export default function DashboardPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
 
+
+<div className="bg-white/5 border border-white/10 rounded-3xl p-6">
+
+  <h2 className="text-3xl font-bold text-cyan-400">
+    500+
+  </h2>
+
+  <p>Students Supported</p>
+
+</div>
+
+<div className="bg-white/5 border border-white/10 rounded-3xl p-6">
+
+  <h2 className="text-3xl font-bold text-cyan-400">
+    10+
+  </h2>
+
+  <p>Study Techniques</p>
+
+</div>
+
           {[
+
+            
   {
     value: "12K+",
     label: "Projected Users",
@@ -155,6 +178,8 @@ export default function DashboardPage() {
     value: "24/7",
     label: "Emergency Support",
   },
+
+  
 ].map((stat, index) => (
             <motion.div
               key={stat.label}
@@ -288,6 +313,30 @@ export default function DashboardPage() {
     </div>
 
   </div>
+
+  <div className="bg-white/5 border border-white/10 rounded-3xl p-6 hover:border-cyan-400 transition-all">
+
+  <h2 className="text-3xl mb-3">
+    🎓
+  </h2>
+
+  <h3 className="text-xl font-bold text-cyan-400 mb-2">
+    Study Guru
+  </h3>
+
+  <p className="text-gray-300 mb-4">
+    AI-powered learning hub featuring study techniques,
+    flashcards, language learning, sign language and exam preparation.
+  </p>
+
+  <a
+    href="/dashboard/studyguru"
+    className="inline-block bg-cyan-500 text-black px-4 py-2 rounded-xl font-bold"
+  >
+    Open Study Guru
+  </a>
+
+</div>
 
   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 

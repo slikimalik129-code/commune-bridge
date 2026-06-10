@@ -19,10 +19,11 @@ const links = [
   { name: "Food Delivery", href: "/dashboard/food", emoji: "🍔" },
   { name: "Rentals", href: "/dashboard/rentals", emoji: "🏘" },
   { name: "Marketplace", href: "/dashboard/shopping", emoji: "🛒" },
-  { name: "Emergency", href: "/dashboard/emergency", emoji: "🚨" },
-  { name: "Accessibility", href: "/dashboard/accessibility", emoji: "♿" },
-  { name: "Translation", href: "/dashboard/translation", emoji: "🌍" },
-  { name: "Settings", href: "/dashboard/settings", emoji: "⚙️" },
+{ name: "Emergency", href: "/dashboard/emergency", emoji: "🚨" },
+{ name: "Accessibility", href: "/dashboard/accessibility", emoji: "♿" },
+{ name: "Translation", href: "/dashboard/translation", emoji: "🌍" },
+{ name: "Study Guru", href: "/dashboard/studyguru", emoji: "🎓" },
+{ name: "Settings", href: "/dashboard/settings", emoji: "⚙️" },
 ];
 
 export default function Sidebar() {
