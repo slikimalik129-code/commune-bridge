@@ -9,6 +9,7 @@ const links = [
   { name: "Dashboard", href: "/dashboard", emoji: "🏠" },
   { name: "Register", href: "/register", emoji: "📝" },
 
+  
   { name: "Customer Portal", href: "/dashboard/customer", emoji: "👤" },
   { name: "Business Portal", href: "/dashboard/business", emoji: "🏪" },
   { name: "Landlord Portal", href: "/dashboard/landlord", emoji: "🏠" },
@@ -21,8 +22,14 @@ const links = [
   { name: "Marketplace", href: "/dashboard/shopping", emoji: "🛒" },
 { name: "Emergency", href: "/dashboard/emergency", emoji: "🚨" },
 { name: "Accessibility", href: "/dashboard/accessibility", emoji: "♿" },
+{ name: "Accessibility Center", href: "/dashboard/accessibility-center", emoji: "♿" },
 { name: "Translation", href: "/dashboard/translation", emoji: "🌍" },
+{ name: "Sign Translator", href: "/dashboard/sign-translator", emoji: "🤟" },
+{ name: "Learning Hub", href: "/dashboard/learning-hub", emoji: "🎓" },
+{ name: "Student Portal", href: "/dashboard/student", emoji: "🎓" },
 { name: "Study Guru", href: "/dashboard/studyguru", emoji: "🎓" },
+{ name: "Study Planner", href: "/dashboard/study-planner", emoji: "📅" },
+{ name: "Exam Generator", href: "/dashboard/exam-generator", emoji: "📝" },
 { name: "Settings", href: "/dashboard/settings", emoji: "⚙️" },
 ];
 
