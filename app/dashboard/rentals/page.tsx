@@ -1,5 +1,6 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 
 export default function RentalsPage() {
@@ -13,7 +14,8 @@ export default function RentalsPage() {
         </h1>
 
         <p className="text-gray-400 text-xl mb-12">
-          Find accommodation or list your property on Commune Bridge.
+          Explore the prototype rental hub. The featured properties below
+          are sample listings for illustration, not verified real vacancies.
         </p>
 
         {/* USER TYPE */}
@@ -30,7 +32,8 @@ export default function RentalsPage() {
             </h2>
 
             <p className="text-gray-400">
-              List properties, manage tenants and receive rental applications.
+              Preview the planned landlord portal. Listing management and
+              applications are not active yet.
             </p>
           </Link>
 
@@ -45,7 +48,8 @@ export default function RentalsPage() {
             </h2>
 
             <p className="text-gray-400">
-              Search available properties and apply for rentals.
+              Preview the planned tenant portal. Property search and
+              applications are not active yet.
             </p>
           </Link>
 
@@ -54,7 +58,7 @@ export default function RentalsPage() {
         {/* SAMPLE PROPERTIES */}
 
         <h2 className="text-4xl font-bold mb-8">
-          Featured Properties
+          Sample Properties — Not Live Listings
         </h2>
 
         <div className="grid md:grid-cols-3 gap-8">

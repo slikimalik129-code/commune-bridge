@@ -1,5 +1,13 @@
 # Commune Bridge Changelog
 
+## 2026-12-18 — Prototype truth and quality cleanup
+
+- Clearly distinguished the live secure Study Planner from prototype, planned, sample and demonstration content.
+- Removed false emergency-dispatch, active-driver, live-translation and invented usage claims from public screens and notifications.
+- Disabled or removed nonfunctional order, booking, registration, SOS and chat controls.
+- Labelled sample progress, sample businesses and planned accessibility features honestly.
+- Cleared all project ESLint errors and warnings; TypeScript and production build pass.
+
 ## 2026-12-18 — Production release verified
 
 - Released the secure Study Planner to the existing Vercel Production project.

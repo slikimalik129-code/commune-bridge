@@ -73,12 +73,13 @@ export default function LearningHub() {
     <div className="p-8">
 
       <h1 className="text-5xl font-bold text-cyan-400 mb-4">
-        🎓 EGCSE Learning Hub
+        🎓 Learning Hub — Prototype
       </h1>
 
       <p className="text-gray-300 mb-8">
-        Access study resources, revision tools, exam preparation,
-        and learning support across all EGCSE subjects.
+        Explore a preview subject directory with local search. Counts,
+        countdown and performance figures below are sample content,
+        and the listed resources are not yet available.
       </p>
 
       <div className="mb-8">
@@ -97,7 +98,7 @@ export default function LearningHub() {
 
         <div className="bg-white/5 border border-white/10 rounded-3xl p-6">
           <h2 className="text-3xl font-bold text-cyan-400">25+</h2>
-          <p>Subjects</p>
+          <p>Subject areas previewed</p>
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-3xl p-6">
@@ -106,13 +107,13 @@ export default function LearningHub() {
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-3xl p-6">
-          <h2 className="text-3xl font-bold text-cyan-400">100+</h2>
-          <p>Practice Questions</p>
+          <h2 className="text-3xl font-bold text-cyan-400">Planned</h2>
+          <p>Practice question bank</p>
         </div>
 
         <div className="bg-white/5 border border-white/10 rounded-3xl p-6">
           <h2 className="text-3xl font-bold text-cyan-400">24/7</h2>
-          <p>AI Support</p>
+          <p>AI support — planned</p>
         </div>
 
       </div>
@@ -235,7 +236,7 @@ export default function LearningHub() {
           </div>
 
           <div className="bg-white/5 rounded-2xl p-5">
-            🤖 AI Tutor
+            🤖 AI Tutor — planned
           </div>
 
         </div>
@@ -247,7 +248,7 @@ export default function LearningHub() {
       <div className="mt-10">
 
         <h2 className="text-3xl font-bold mb-6">
-          📊 Performance Overview
+          📊 Performance Overview — Sample Only
         </h2>
 
         <div className="grid md:grid-cols-4 gap-4">

@@ -7,45 +7,62 @@ export default function TranslationPage() {
         <div className="bg-gradient-to-r from-cyan-600 to-indigo-700 rounded-[40px] p-6 md:p-10 mb-10">
 
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-            AI Translation
+            Translation Prototype
           </h1>
 
           <p className="text-xl text-gray-100">
-            Real-time multilingual communication.
+            A preview of the multilingual communication tools we intend
+            to build. Translation is not live yet.
           </p>
 
         </div>
 
         <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[40px] p-8">
 
-          <textarea
-            placeholder="Enter text to translate..."
-            className="w-full h-52 bg-zinc-900 rounded-3xl p-6 text-xl outline-none mb-6"
-          />
+          <div className="rounded-3xl border border-amber-400/30 bg-amber-500/10 p-5 mb-8 text-amber-100">
+            This screen does not translate text. Live language services
+            have not been connected, and translation accuracy in English,
+            SiSwati and other languages must be validated before launch.
+          </div>
 
-          <div className="flex gap-4 mb-8">
+          <h2 className="text-3xl font-bold mb-4">
+            Planned experience
+          </h2>
 
-            <select className="bg-zinc-900 px-5 py-4 rounded-2xl">
-              <option>English</option>
-              <option>Siswati</option>
-              <option>French</option>
-            </select>
+          <div className="grid md:grid-cols-2 gap-6">
 
-            <select className="bg-zinc-900 px-5 py-4 rounded-2xl">
-              <option>Siswati</option>
-              <option>English</option>
-              <option>Spanish</option>
-            </select>
+            <div className="bg-zinc-900 rounded-3xl p-6">
+              <h3 className="text-2xl font-semibold mb-3">
+                Text input
+              </h3>
+              <p className="text-gray-400">
+                People will be able to enter text using an accessible
+                on-screen keyboard or supported voice input.
+              </p>
+            </div>
+
+            <div className="bg-zinc-900 rounded-3xl p-6">
+              <h3 className="text-2xl font-semibold mb-3">
+                Translation output
+              </h3>
+              <p className="text-gray-400">
+                Clear, reviewed translations will appear here once a
+                suitable service is integrated and tested.
+              </p>
+            </div>
 
           </div>
 
-          <button className="bg-cyan-500 hover:bg-cyan-400 transition px-8 py-4 rounded-2xl font-bold text-black text-lg mb-8">
-            Translate
-          </button>
-
-          <div className="bg-zinc-900 rounded-3xl p-8 text-xl text-gray-300">
-            Translation output will appear here...
-          </div>
+          <p className="mt-8 text-gray-300">
+            Need to study today? Visit the live{" "}
+            <a
+              href="/dashboard/study-planner"
+              className="font-semibold text-cyan-400 underline underline-offset-4 hover:text-cyan-300"
+            >
+              secure Study Planner
+            </a>
+            .
+          </p>
 
         </div>
 

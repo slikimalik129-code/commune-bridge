@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 export default function FoodPage() {
   const restaurants = [
     {
@@ -31,11 +32,12 @@ export default function FoodPage() {
         <div className="bg-gradient-to-r from-orange-500 to-red-600 rounded-[40px] p-6 md:p-10 mb-10">
 
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-            Food Delivery
+            Food Delivery Prototype
           </h1>
 
           <p className="text-xl text-gray-100">
-            Smart food ordering from local restaurants.
+            A preview of the food-ordering experience we intend to build.
+            Ordering is not active and no restaurant receives these orders.
           </p>
 
         </div>
@@ -70,8 +72,12 @@ export default function FoodPage() {
                     {restaurant.price}
                   </span>
 
-                  <button className="bg-cyan-500 hover:bg-cyan-400 transition text-black px-5 py-3 rounded-2xl font-bold">
-                    Order
+                  <button
+                    type="button"
+                    disabled
+                    className="bg-zinc-700 text-gray-300 px-5 py-3 rounded-2xl font-bold cursor-not-allowed"
+                  >
+                    Ordering unavailable
                   </button>
 
                 </div>

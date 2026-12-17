@@ -22,8 +22,12 @@ export default function MarketplacePage() {
     <main className="min-h-screen text-white p-8">
 
       <h1 className="text-5xl font-bold mb-8">
-        🛒 Marketplace
+        🛒 Marketplace Prototype
       </h1>
+      <p className="mb-8 max-w-3xl rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-amber-100">
+        Sample businesses are shown for illustration only. They are not
+        verified partners, and ordering, payments and delivery are not active.
+      </p>
 
       <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
 

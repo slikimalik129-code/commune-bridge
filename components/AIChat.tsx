@@ -50,7 +50,7 @@ export default function AIChat() {
       },
     ]);
 
-  } catch (error) {
+  } catch {
 
     setMessages((prev) => [
       ...prev,
@@ -72,8 +72,8 @@ export default function AIChat() {
         </h2>
 
         <div className="flex items-center gap-3">
-          <div className="w-4 h-4 bg-green-400 rounded-full animate-pulse"></div>
-          <span>Online</span>
+          <div className="w-4 h-4 bg-gray-500 rounded-full"></div>
+          <span>Not connected</span>
         </div>
 
       </div>

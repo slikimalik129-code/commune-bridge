@@ -66,8 +66,9 @@ export default function StudyGuruPage() {
         </h1>
 
         <p className="text-gray-300 mt-3 text-lg">
-          Learn smarter with AI-powered study techniques,
-          language learning and exam preparation tools.
+          Explore study techniques, starter flashcards and
+          revision prompts. Features that are demonstrations
+          are clearly labelled.
         </p>
       </motion.div>
 
@@ -77,30 +78,30 @@ export default function StudyGuruPage() {
 
         <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
           <h2 className="text-3xl font-bold text-cyan-400">
-            10+
+            10
           </h2>
-          <p>Study Techniques</p>
+          <p>Study technique guides</p>
         </div>
 
         <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
           <h2 className="text-3xl font-bold text-cyan-400">
-            5+
+            8
           </h2>
-          <p>Languages</p>
+          <p>Subject areas previewed</p>
         </div>
 
         <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
           <h2 className="text-3xl font-bold text-cyan-400">
-            AI
+            Local
           </h2>
-          <p>Study Coach</p>
+          <p>Study tips and focus timer</p>
         </div>
 
         <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
           <h2 className="text-3xl font-bold text-cyan-400">
-            24/7
+            3
           </h2>
-          <p>Learning Access</p>
+          <p>Starter flashcards</p>
         </div>
 
       </div>
@@ -171,7 +172,12 @@ export default function StudyGuruPage() {
 {/* LANGUAGE LEARNING */}
 
 <div className="mb-10">
-  ...
+  <h2 className="text-3xl font-bold mb-3">
+    Language learning
+  </h2>
+  <p className="text-gray-400">
+    Language lessons are planned and are not available yet.
+  </p>
 </div>
 
 {/* SIGN LANGUAGE HUB */}
@@ -261,8 +267,11 @@ export default function StudyGuruPage() {
       <div className="mb-10">
 
   <h2 className="text-3xl font-bold mb-6">
-    📈 Learning Progress
+    📈 Example Learning Progress
   </h2>
+  <p className="mb-6 text-gray-400">
+    Sample figures for illustration only. They are not measured progress.
+  </p>
 
   <div className="grid md:grid-cols-3 gap-6">
 
@@ -270,27 +279,27 @@ export default function StudyGuruPage() {
       <h3 className="text-cyan-400 text-3xl font-bold">
         25%
       </h3>
-      <p>Course Completion</p>
+      <p>Course completion (example)</p>
     </div>
 
     <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
       <h3 className="text-cyan-400 text-3xl font-bold">
         12
       </h3>
-      <p>Study Sessions</p>
+      <p>Study sessions (example)</p>
     </div>
 
     <div className="bg-white/5 p-6 rounded-3xl border border-white/10">
       <h3 className="text-cyan-400 text-3xl font-bold">
         7
       </h3>
-      <p>Day Streak</p>
+      <p>Day streak (example)</p>
     </div>
 
     <div className="bg-gradient-to-r from-cyan-600 to-blue-700 rounded-3xl p-6">
 
   <h2 className="text-2xl font-bold mb-2">
-    🔥 Study Streak
+    🔥 Study Streak (example)
   </h2>
 
   <p className="text-5xl font-bold">
@@ -307,19 +316,23 @@ export default function StudyGuruPage() {
 
 </div>
 
-  {/* AI STUDY COACH */}
+  {/* STUDY COACH DEMO */}
 
-<div className="bg-gradient-to-r from-cyan-700 to-blue-900 p-8 rounded-3xl">
+<section className="bg-gradient-to-r from-cyan-700 to-blue-900 p-8 rounded-3xl">
 
   <h2 className="text-4xl font-bold mb-4">
-    🤖 AI Study Coach
+    🤖 Study Coach — local demo
   </h2>
 
   <p className="text-lg text-gray-100 mb-6">
-    Your personal learning assistant. Ask questions,
-    create study plans, generate quizzes and improve
-    exam performance.
+    This is a demonstration of quick study prompts. Live AI chat
+    is not connected yet. Choose a prompt below to see a
+    prewritten study suggestion.
   </p>
+
+  <h3 className="text-xl font-bold mb-4">
+    Example conversation
+  </h3>
 
   <div className="bg-black/30 rounded-3xl p-6 mb-6">
 
@@ -328,33 +341,21 @@ export default function StudyGuruPage() {
     </div>
 
     <div className="bg-white/10 p-4 rounded-2xl max-w-2xl">
-      Focus on Active Recall, Past Papers and
+      Focus on Active Recall, past papers and
       Spaced Repetition. Study 30 minutes daily
       and test yourself regularly.
     </div>
 
   </div>
 
-  <div className="flex flex-col md:flex-row gap-4">
+  <h3 className="text-xl font-bold mb-4">
+    Try a local study prompt
+  </h3>
 
-    <input
-      type="text"
-      placeholder="Ask Study Guru anything..."
-      className="flex-1 px-5 py-4 rounded-2xl bg-white/10 border border-white/20"
-    />
-
-    <button
-      className="bg-white text-black px-8 py-4 rounded-2xl font-bold"
-    >
-      Send
-    </button>
-
-  </div>
-
-  <div className="grid md:grid-cols-4 gap-4 mt-8">
-<div className="grid md:grid-cols-4 gap-4 mt-8">
+  <div className="grid md:grid-cols-4 gap-4">
 
   <button
+    type="button"
     onClick={() =>
       setResponse(
         "Recommended Plan: 25-minute Pomodoro sessions, Active Recall, and daily revision."
@@ -366,6 +367,7 @@ export default function StudyGuruPage() {
   </button>
 
   <button
+    type="button"
     onClick={() =>
       setResponse(
         "Quiz: What is Opportunity Cost? Answer before checking your notes."
@@ -377,6 +379,7 @@ export default function StudyGuruPage() {
   </button>
 
   <button
+    type="button"
     onClick={() =>
       setResponse(
         "Active Recall improves retention by forcing your brain to retrieve information."
@@ -388,6 +391,7 @@ export default function StudyGuruPage() {
   </button>
 
   <button
+    type="button"
     onClick={() =>
       setResponse(
         "Exam Tip: Practice past papers under timed conditions."
@@ -398,19 +402,17 @@ export default function StudyGuruPage() {
     🎯 Exam Tips
   </button>
 
-</div>
-
-<div className="mt-6 bg-black/20 rounded-2xl p-5">
-  <h3 className="font-bold text-cyan-400 mb-2">
-    Study Guru Response
-  </h3>
-
-  <p>{response}</p>
-</div>
-
   </div>
 
-</div>
+  <div className="mt-6 bg-black/20 rounded-2xl p-5" aria-live="polite">
+    <h3 className="font-bold text-cyan-400 mb-2">
+      Study Guru Response
+    </h3>
+
+    <p>{response}</p>
+  </div>
+
+</section>
 
     </main>
   );

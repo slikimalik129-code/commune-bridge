@@ -21,11 +21,12 @@ export default function SignTranslator() {
     <div className="p-8">
 
       <h1 className="text-5xl font-bold text-cyan-400 mb-6">
-        🤟 AI Sign Language Translator
+        🤟 Sign Translator — Demo Only
       </h1>
 
       <p className="text-gray-300 mb-8">
-        Convert text into sign language and improve communication accessibility.
+        This local demonstration echoes your text with a demo label.
+        It does not recognize or produce sign language.
       </p>
 
       <div className="bg-white/5 border border-white/10 rounded-3xl p-6 mb-8">
@@ -59,19 +60,19 @@ export default function SignTranslator() {
       <div className="grid md:grid-cols-4 gap-4 mt-10">
 
         <div className="bg-white/5 p-5 rounded-2xl">
-          📝 Text → Sign
+          Text to sign is planned
         </div>
 
         <div className="bg-white/5 p-5 rounded-2xl">
-          🤟 Sign → Text
+          Sign to text is planned
         </div>
 
         <div className="bg-white/5 p-5 rounded-2xl">
-          🎤 Voice → Text
+          Voice to text is planned
         </div>
 
         <div className="bg-white/5 p-5 rounded-2xl">
-          🔊 Text → Voice
+          Text to voice is planned
         </div>
 
       </div>

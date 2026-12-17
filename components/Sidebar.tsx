@@ -71,7 +71,11 @@ export default function Sidebar() {
   return (
     <>
       <button
+        type="button"
         onClick={() => setOpen(true)}
+        aria-label="Open navigation menu"
+        aria-expanded={open}
+        aria-controls="dashboard-sidebar"
         className="xl:hidden fixed top-5 left-5 z-[100] bg-cyan-500 text-black px-4 py-3 rounded-xl font-bold shadow-xl"
       >
         ☰
@@ -85,6 +89,7 @@ export default function Sidebar() {
       )}
 
       <aside
+        id="dashboard-sidebar"
         className={`
           fixed xl:sticky top-0 left-0 z-50
           w-[300px] h-screen
@@ -103,7 +108,9 @@ export default function Sidebar() {
           </h2>
 
           <button
+            type="button"
             onClick={() => setOpen(false)}
+            aria-label="Close navigation menu"
             className="text-3xl"
           >
             ✕
@@ -175,7 +182,7 @@ export default function Sidebar() {
           </h2>
 
           <p className="text-gray-100 leading-relaxed text-sm">
-            Building Africa's leading Smart Community Super App through
+            Building Africa&apos;s leading Smart Community Super App through
             accessibility, education, transportation, housing,
             AI communication and local commerce.
           </p>

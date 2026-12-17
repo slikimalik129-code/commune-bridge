@@ -9,7 +9,8 @@ export default function AccessibilityCenter() {
       </h1>
 
       <p className="text-gray-300 mb-8">
-        Inclusive communication and learning tools for everyone.
+        A preview of planned inclusive communication and learning tools.
+        The cards below describe intended features, not live capabilities.
       </p>
 
       <div className="grid md:grid-cols-3 gap-6 mb-10">
@@ -21,7 +22,7 @@ export default function AccessibilityCenter() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-2">
             🤟 Sign Translator
           </h2>
-          <p>Convert text and speech into sign language.</p>
+          <p>Planned sign-language tools. The current page is a demo only.</p>
         </a>
 
         <a
@@ -31,7 +32,7 @@ export default function AccessibilityCenter() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-2">
             🌍 Language Translation
           </h2>
-          <p>Translate between multiple languages.</p>
+          <p>Planned language translation, not yet connected.</p>
         </a>
 
         <a
@@ -41,7 +42,7 @@ export default function AccessibilityCenter() {
           <h2 className="text-2xl font-bold text-cyan-400 mb-2">
             🎓 Accessible Learning
           </h2>
-          <p>Study resources designed for all learners.</p>
+          <p>Study Guru offers study guides and local demo prompts. Personal progress tools are still being built.</p>
         </a>
 
       </div>
@@ -55,7 +56,7 @@ export default function AccessibilityCenter() {
           </h2>
 
           <p>
-            Convert written text into spoken audio.
+            Planned feature — text-to-speech is not available yet.
           </p>
 
         </div>
@@ -67,7 +68,7 @@ export default function AccessibilityCenter() {
           </h2>
 
           <p>
-            Convert spoken language into readable text.
+            Planned feature — speech-to-text is not available yet.
           </p>
 
         </div>

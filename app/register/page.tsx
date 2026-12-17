@@ -33,11 +33,22 @@ export default function RegisterPage() {
       <div className="max-w-7xl mx-auto">
 
         <h1 className="text-6xl font-extrabold mb-4">
-          Join Commune Bridge
+          Explore Commune Bridge by role
         </h1>
 
-        <p className="text-xl text-gray-400 mb-12">
-          Choose how you want to use the platform.
+        <p className="text-xl text-gray-400 mb-4">
+          Choose a portal preview. These cards only open prototype role
+          screens; they do not create an account or grant access to live services.
+        </p>
+        <p className="text-lg text-gray-300 mb-12">
+          To create a secure account and use the live Study Planner,{" "}
+          <Link
+            href="/login"
+            className="font-semibold text-cyan-400 underline underline-offset-4 hover:text-cyan-300"
+          >
+            sign up or sign in here
+          </Link>
+          .
         </p>
 
         <div className="grid md:grid-cols-2 gap-8">

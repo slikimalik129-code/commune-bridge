@@ -7,11 +7,12 @@ export default function AccessibilityPage() {
         <div className="bg-gradient-to-r from-indigo-600 to-cyan-600 rounded-3xl p-6 md:p-10 mb-10">
 
           <h1 className="text-4xl md:text-6xl font-extrabold mb-5">
-            Accessibility Hub
+            Accessibility Hub — Prototype
           </h1>
 
           <p className="text-xl text-gray-200">
-            Communication and accessibility tools for all users.
+            A preview of planned communication and accessibility tools.
+            These features are not live yet.
           </p>
 
         </div>
@@ -29,7 +30,7 @@ export default function AccessibilityPage() {
             </h2>
 
             <p className="text-gray-400">
-              AI-assisted sign language interpretation.
+              Planned sign-language support. Recognition and interpretation are not connected.
             </p>
 
           </div>
@@ -45,7 +46,7 @@ export default function AccessibilityPage() {
             </h2>
 
             <p className="text-gray-400">
-              Real-time speech accessibility tools.
+              Planned speech and voice accessibility tools — not live.
             </p>
 
           </div>
@@ -61,7 +62,7 @@ export default function AccessibilityPage() {
             </h2>
 
             <p className="text-gray-400">
-              Navigation and screen assistance systems.
+              Planned visual and navigation assistance — not live.
             </p>
 
           </div>

@@ -25,11 +25,12 @@ export default function RidePage() {
         <div className="bg-gradient-to-r from-cyan-600 to-blue-700 rounded-[40px] p-6 md:p-10 mb-10">
 
           <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-            Ride Services
+            Ride Services Prototype
           </h1>
 
           <p className="text-xl text-gray-100">
-            Smart transportation and GPS navigation.
+            A preview of the ride-request experience we intend to build.
+            No transport provider, driver or live tracking is connected.
           </p>
 
         </div>
@@ -45,7 +46,7 @@ export default function RidePage() {
               <div className="absolute w-6 h-6 bg-cyan-400 rounded-full"></div>
 
               <span className="text-4xl z-10">
-                🗺 Live GPS Tracking
+                🗺 Map placeholder — not live tracking
               </span>
 
             </div>
@@ -53,6 +54,11 @@ export default function RidePage() {
           </div>
 
           <div className="space-y-6">
+
+            <p className="text-gray-300">
+              Example driver cards below are illustrations only. They are
+              not real available drivers or quoted arrival times.
+            </p>
 
             {drivers.map((driver) => (
               <div
@@ -72,8 +78,12 @@ export default function RidePage() {
                   {driver.time}
                 </p>
 
-                <button className="w-full bg-cyan-500 hover:bg-cyan-400 transition text-black py-3 rounded-2xl font-bold">
-                  Request Ride
+                <button
+                  type="button"
+                  disabled
+                  className="w-full bg-zinc-700 text-gray-300 py-3 rounded-2xl font-bold cursor-not-allowed"
+                >
+                  Ride requests not available yet
                 </button>
 
               </div>

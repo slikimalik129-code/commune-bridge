@@ -155,11 +155,12 @@ export default function ExamGenerator() {
     <div className="p-8">
 
       <h1 className="text-5xl font-bold text-cyan-400 mb-6">
-        📝 AI Exam Generator
+        📝 Practice Question Generator
       </h1>
 
       <p className="text-gray-300 mb-8">
-        Generate EGCSE-style practice questions instantly.
+        Choose a subject to see fixed practice prompts from a local
+        question bank. This is not a live AI service and does not mark answers.
       </p>
 
       <div className="bg-white/5 border border-white/10 rounded-3xl p-6 mb-8">
@@ -238,7 +239,7 @@ export default function ExamGenerator() {
         </div>
 
         <div className="bg-white/5 rounded-2xl p-5">
-          🤖 AI Learning Support
+            📚 Local practice prompts
         </div>
 
       </div>

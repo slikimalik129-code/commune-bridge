@@ -27,10 +27,9 @@ export default function Home() {
           </h1>
 
           <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto mb-12">
-            Commune Bridge is an AI-powered smart community platform
-            combining accessibility, transportation, housing, food delivery,
-            emergency response, translation and local commerce into one
-            connected ecosystem.
+            Commune Bridge is an accessibility-first community platform
+            in development. Our secure Study Planner is live, while the
+            wider range of services below are planned or still prototypes.
           </p>
 
           <div className="flex flex-wrap justify-center gap-6">
@@ -43,17 +42,17 @@ export default function Home() {
             </Link>
 
             <Link
-              href="/dashboard/assistant"
+              href="/dashboard/study-planner"
               className="border border-cyan-500 px-10 py-5 rounded-2xl font-bold text-xl hover:bg-cyan-500 hover:text-black transition"
             >
-              Try AI Assistant
+              Open Study Planner
             </Link>
 
             <Link
-  href="/register"
+  href="/login"
   className="bg-green-500 hover:bg-green-400 text-black px-10 py-5 rounded-2xl font-bold text-xl transition"
 >
-  Join Commune Bridge
+  Create an account
 </Link>
 
           </div>
@@ -66,50 +65,56 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-6 py-24">
 
         <h2 className="text-5xl font-bold text-center mb-16">
-          One Platform. Multiple Services.
+          Our Vision: One Platform. Multiple Services.
         </h2>
+        <p className="text-center text-gray-400 text-lg max-w-3xl mx-auto mb-12">
+          These are the service areas we intend to build. Only the secure
+          Study Planner is live today; the others are prototypes or planned.
+        </p>
 
         <div className="grid md:grid-cols-3 gap-8">
 
           <div className="bg-white/5 border border-white/10 rounded-3xl p-8">
             <h3 className="text-3xl font-bold mb-4">♿ Accessibility</h3>
             <p className="text-gray-400">
-              Communication tools and inclusive services for people with disabilities.
+              Planned inclusive communication tools and accessible services.
             </p>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-3xl p-8">
             <h3 className="text-3xl font-bold mb-4">🚖 Smart Mobility</h3>
             <p className="text-gray-400">
-              Ride requests, navigation and local transportation services.
+              Planned ride requests, navigation and local transport connections.
             </p>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-3xl p-8">
             <h3 className="text-3xl font-bold mb-4">🏘 Housing</h3>
             <p className="text-gray-400">
-              Rental marketplace connecting tenants and landlords.
+              Planned rental discovery to help tenants and landlords connect.
             </p>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-3xl p-8">
             <h3 className="text-3xl font-bold mb-4">🍔 Food Delivery</h3>
             <p className="text-gray-400">
-              Order meals from nearby restaurants and vendors.
+              Planned food ordering from local restaurants and vendors.
             </p>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-3xl p-8">
             <h3 className="text-3xl font-bold mb-4">🌍 Translation</h3>
             <p className="text-gray-400">
-              Real-time multilingual communication powered by AI.
+              Planned multilingual communication tools. Accuracy and local
+              language support must be validated before launch.
             </p>
           </div>
 
           <div className="bg-white/5 border border-white/10 rounded-3xl p-8">
             <h3 className="text-3xl font-bold mb-4">🚨 Emergency</h3>
             <p className="text-gray-400">
-              Fast emergency assistance and smart SOS response systems.
+              Planned accessible emergency information. No dispatch or SOS
+              service is live on Commune Bridge.
             </p>
           </div>
 

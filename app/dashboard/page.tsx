@@ -1,5 +1,6 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -8,49 +9,49 @@ export default function DashboardPage() {
   const services = [
     {
       title: "AI Assistant",
-      description: "Smart multilingual AI communication.",
+      description: "Prototype assistant screen. Live AI chat is not connected yet.",
       link: "/dashboard/assistant",
       emoji: "🤖",
     },
     {
       title: "Ride Services",
-      description: "Request rides with smart live maps.",
+      description: "Prototype ride-request screen. No drivers or live tracking are connected.",
       link: "/dashboard/ride",
       emoji: "🚖",
     },
     {
       title: "Food Delivery",
-      description: "Order food from local restaurants.",
+      description: "Sample menus and ordering screen. Online ordering is not active.",
       link: "/dashboard/food",
       emoji: "🍔",
     },
     {
       title: "Rentals",
-      description: "Find houses and apartments nearby.",
+      description: "Prototype rental hub with sample listings. Real listings and applications are not live.",
       link: "/dashboard/rentals",
       emoji: "🏘",
     },
     {
       title: "Emergency",
-      description: "Emergency SOS and smart response.",
+      description: "Prototype information screen only. No emergency services are contacted.",
       link: "/dashboard/emergency",
       emoji: "🚨",
     },
     {
       title: "Accessibility",
-      description: "Accessibility communication systems.",
+      description: "Prototype accessibility and communication tools. Many features are planned.",
       link: "/dashboard/accessibility",
       emoji: "♿",
     },
     {
       title: "Translation",
-      description: "Real-time multilingual translation.",
+      description: "Prototype translation interface. Live translation is not connected.",
       link: "/dashboard/translation",
       emoji: "🌍",
     },
     {
       title: "Marketplace",
-      description: "Smart accessibility marketplace.",
+      description: "Prototype marketplace with sample businesses. Payments are not active.",
       link: "/dashboard/shopping",
       emoji: "🛒",
     },
@@ -88,28 +89,27 @@ export default function DashboardPage() {
 
             <p className="text-2xl text-gray-300 max-w-4xl leading-relaxed mb-12">
 
-              AI-powered accessibility, transportation,
-              emergency response, communication,
-              food delivery and smart city integration
-              into one unified platform.
+              An accessibility-first community platform in development.
+              Our secure Study Planner is live. Other services shown here
+              are prototypes while we build them carefully.
 
             </p>
 
             <div className="flex flex-wrap gap-5">
 
               <Link
-                href="/dashboard/assistant"
+                href="/dashboard/study-planner"
                 className="bg-cyan-500 hover:bg-cyan-400 transition px-8 py-4 rounded-2xl text-lg font-bold text-black"
               >
-                Launch AI Assistant
+                Open Study Planner
               </Link>
 
-              <Link
-                href="/dashboard/emergency"
+              <a
+                href="#services"
                 className="bg-red-600 hover:bg-red-500 transition px-8 py-4 rounded-2xl text-lg font-bold"
               >
-                Emergency SOS
-              </Link>
+                Explore prototype services
+              </a>
 
             </div>
 
@@ -133,54 +133,33 @@ export default function DashboardPage() {
 
       </section>
 
-      {/* STATS */}
+      {/* PLATFORM STATUS */}
       <section className="max-w-7xl mx-auto px-6 md:px-10 pb-20">
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <h2 className="text-2xl font-bold mb-2">Platform status</h2>
+        <p className="text-gray-400 mb-6">
+          What is live today and what is still being developed.
+        </p>
 
-
-<div className="bg-white/5 border border-white/10 rounded-3xl p-6">
-
-  <h2 className="text-3xl font-bold text-cyan-400">
-    500+
-  </h2>
-
-  <p>Students Supported</p>
-
-</div>
-
-<div className="bg-white/5 border border-white/10 rounded-3xl p-6">
-
-  <h2 className="text-3xl font-bold text-cyan-400">
-    10+
-  </h2>
-
-  <p>Study Techniques</p>
-
-</div>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {[
-
-            
-  {
-    value: "12K+",
-    label: "Projected Users",
-  },
-  {
-    value: "500+",
-    label: "Businesses",
-  },
-  {
-    value: "80+",
-    label: "Languages",
-  },
-  {
-    value: "24/7",
-    label: "Emergency Support",
-  },
-
-  
-].map((stat, index) => (
+            {
+              value: "Live",
+              label: "Secure Study Planner — create an account to save private tasks.",
+            },
+            {
+              value: "Prototype",
+              label: "Learning and service screens you can explore today.",
+            },
+            {
+              value: "Planned",
+              label: "Integrated transport, food ordering, payments and partner services.",
+            },
+            {
+              value: "In development",
+              label: "Accessibility, translation and local-language resources.",
+            },
+          ].map((stat, index) => (
             <motion.div
               key={stat.label}
               initial={{ opacity: 0, y: 30 }}
@@ -188,18 +167,12 @@ export default function DashboardPage() {
               transition={{ delay: index * 0.1 }}
               className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl"
             >
-
-              <h2 className="text-5xl font-extrabold text-cyan-400 mb-4">
+              <h3 className="text-3xl font-extrabold text-cyan-400 mb-4">
                 {stat.value}
-              </h2>
-
-              <p className="text-gray-300 text-lg">
-                {stat.label}
-              </p>
-
+              </h3>
+              <p className="text-gray-300 text-lg">{stat.label}</p>
             </motion.div>
           ))}
-
         </div>
 
       </section>
@@ -216,7 +189,7 @@ export default function DashboardPage() {
             </h2>
 
             <p className="text-gray-400 text-lg">
-              Integrated AI-powered ecosystem
+              Explore the prototype features being built
             </p>
 
           </div>
@@ -271,7 +244,7 @@ export default function DashboardPage() {
             </h2>
 
             <p className="text-gray-400 text-lg">
-              Real-time navigation and smart location system
+              Concept image only — navigation is not live
             </p>
 
           </div>
@@ -286,7 +259,7 @@ export default function DashboardPage() {
 
           <img
   src="https://images.unsplash.com/photo-1524661135-423995f22d0b"
-  alt="Map"
+  alt="Illustrative map concept — not a live map"
   className="w-full h-full object-cover"
 />
 
@@ -294,7 +267,7 @@ export default function DashboardPage() {
 
       </section>
 
-      {/* LIVE ACTIVITY */}
+      {/* EXAMPLE ACTIVITY */}
 
 <section className="max-w-7xl mx-auto px-6 md:px-10 pb-24">
 
@@ -303,11 +276,11 @@ export default function DashboardPage() {
     <div>
 
       <h2 className="text-5xl font-extrabold mb-3">
-        Live Activity
+        Example Activity
       </h2>
 
       <p className="text-gray-400 text-lg">
-        Real-time smart ecosystem updates
+        Illustrative interface states only — these are not live events
       </p>
 
     </div>
@@ -325,8 +298,8 @@ export default function DashboardPage() {
   </h3>
 
   <p className="text-gray-300 mb-4">
-    AI-powered learning hub featuring study techniques,
-    flashcards, language learning, sign language and exam preparation.
+    Explore study techniques, starter flashcards, a focus timer and
+    local revision prompts. Features still in development are labelled.
   </p>
 
   <a
@@ -344,8 +317,6 @@ export default function DashboardPage() {
 
       <div className="flex items-center gap-4 mb-5">
 
-        <div className="w-4 h-4 bg-green-500 rounded-full animate-pulse"></div>
-
         <h3 className="text-2xl font-bold">
           Ride Request
         </h3>
@@ -353,7 +324,7 @@ export default function DashboardPage() {
       </div>
 
       <p className="text-gray-400 text-lg">
-        Driver assigned in Mbabane.
+        Example only — no driver has been assigned or contacted.
       </p>
 
     </div>
@@ -362,16 +333,14 @@ export default function DashboardPage() {
 
       <div className="flex items-center gap-4 mb-5">
 
-        <div className="w-4 h-4 bg-red-500 rounded-full animate-pulse"></div>
-
         <h3 className="text-2xl font-bold">
-          Emergency Alert
+          Emergency Information
         </h3>
 
       </div>
 
       <p className="text-gray-400 text-lg">
-        Emergency services dispatched.
+        Demo only — no emergency services have been contacted.
       </p>
 
     </div>
@@ -380,16 +349,14 @@ export default function DashboardPage() {
 
       <div className="flex items-center gap-4 mb-5">
 
-        <div className="w-4 h-4 bg-cyan-500 rounded-full animate-pulse"></div>
-
         <h3 className="text-2xl font-bold">
-          AI Translation
+          Translation Prototype
         </h3>
 
       </div>
 
       <p className="text-gray-400 text-lg">
-        Live multilingual translation active.
+        Example only — live translation is not active.
       </p>
 
     </div>
@@ -407,12 +374,12 @@ export default function DashboardPage() {
     </h2>
 
     <p className="text-xl text-gray-300 leading-relaxed">
-      Commune Bridge was created to connect communities through
-      accessibility, transportation, housing, emergency response,
-      local commerce and AI-powered communication.
+      Commune Bridge is being built to connect communities through
+      accessibility, learning, transportation, housing, emergency
+      information and local commerce.
 
-      Our vision is to build Africa's leading Smart Community
-      Super App.
+      Our vision is to build a leading African smart community
+      super app, starting with secure and useful learning tools.
     </p>
 
   </div>
@@ -430,22 +397,26 @@ export default function DashboardPage() {
 
           <p className="text-xl text-gray-100 max-w-4xl leading-relaxed mb-10">
 
-            Commune Bridge combines accessibility,
-            emergency systems, AI communication,
-            transportation, housing and smart services
-            into one revolutionary ecosystem.
+            We are working toward one connected ecosystem while
+            clearly separating live features from prototypes and plans.
 
           </p>
 
           <div className="flex flex-wrap gap-5">
 
-            <button className="bg-white text-black px-8 py-4 rounded-2xl text-lg font-bold">
-              Explore Platform
-            </button>
+            <Link
+              href="/dashboard/study-planner"
+              className="bg-white text-black px-8 py-4 rounded-2xl text-lg font-bold"
+            >
+              Open Study Planner
+            </Link>
 
-            <button className="bg-black/30 backdrop-blur-xl border border-white/20 px-8 py-4 rounded-2xl text-lg font-bold">
-              Watch Demo
-            </button>
+            <Link
+              href="/register"
+              className="bg-black/30 backdrop-blur-xl border border-white/20 px-8 py-4 rounded-2xl text-lg font-bold"
+            >
+              Explore prototype portals
+            </Link>
 
           </div>
 

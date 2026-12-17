@@ -8,6 +8,11 @@ export default function StudentPortal() {
         🎓 Student Portal
       </h1>
 
+      <p className="mb-8 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-4 text-amber-100">
+        Prototype preview with sample figures. These numbers are not linked
+        to an account or measured from your activity.
+      </p>
+
       <div className="grid md:grid-cols-4 gap-6 mb-10">
 
         <div className="bg-white/5 rounded-3xl p-6 border border-white/10">
