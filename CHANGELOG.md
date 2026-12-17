@@ -1,5 +1,13 @@
 # Commune Bridge Changelog
 
+## 2026-12-18 — Education-level-aware Study Planner
+
+- Added shared starter taxonomy covering Pre-school, Primary, Junior Certificate, EGCSE, Tertiary, TVET and Adult/Professional learning.
+- Added subject mappings per level and clearly labelled them as a planning starting point, not an official curriculum.
+- New tasks now record an education level and optional matching subject, with server-side validation constraints.
+- Task cards display level/subject badges and can be filtered by education level.
+- Existing unlabelled tasks remain valid as General tasks; RLS remains enabled and owner-scoped.
+
 ## 2026-12-18 — Prototype truth and quality cleanup
 
 - Clearly distinguished the live secure Study Planner from prototype, planned, sample and demonstration content.

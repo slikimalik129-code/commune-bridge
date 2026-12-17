@@ -3,6 +3,13 @@
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  EDUCATION_LEVELS,
+  getEducationLevel,
+  getSubject,
+  getSubjectsForLevel,
+  type EducationLevelId,
+} from "@/lib/education";
 import { supabase } from "@/lib/supabase";
 
 type StudyTask = {
@@ -10,6 +17,8 @@ type StudyTask = {
   title: string;
   is_done: boolean;
   created_at: string;
+  education_level: string | null;
+  subject: string | null;
 };
 
 type Feedback = {
@@ -20,7 +29,8 @@ type Feedback = {
 type TasksStatus = "idle" | "loading" | "loaded" | "error";
 
 const TITLE_LIMIT = 200;
-const TASK_COLUMNS = "id,title,is_done,created_at";
+const TASK_COLUMNS =
+  "id,title,is_done,created_at,education_level,subject";
 const REQUEST_TIMEOUT_MS = 15000;
 
 async function fetchOwnTasks(userId: string): Promise<StudyTask[]> {
@@ -59,6 +69,11 @@ export default function StudyPlanner() {
   const [busyTaskId, setBusyTaskId] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const [taskLevel, setTaskLevel] = useState<EducationLevelId | "">("");
+  const [taskSubject, setTaskSubject] = useState("");
+  const [levelFilter, setLevelFilter] = useState<EducationLevelId | "all">(
+    "all",
+  );
   const currentUserId = useRef<string | null>(null);
   const tasksLoading =
     Boolean(user) && (tasksStatus === "idle" || tasksStatus === "loading");
@@ -79,6 +94,9 @@ export default function StudyPlanner() {
       setTasksStatus("idle");
       setLoadError(null);
       setFeedback(null);
+      setTaskLevel("");
+      setTaskSubject("");
+      setLevelFilter("all");
     }
 
     const {
@@ -194,13 +212,39 @@ export default function StudyPlanner() {
       return;
     }
 
+    const selectedLevel = getEducationLevel(taskLevel);
+    if (!selectedLevel) {
+      setFeedback({
+        kind: "error",
+        text: "Choose an education level for this task.",
+      });
+      return;
+    }
+
+    const selectedSubject = taskSubject ? getSubject(taskSubject) : undefined;
+    if (
+      taskSubject &&
+      (!selectedSubject || !selectedSubject.levels.includes(selectedLevel.id))
+    ) {
+      setFeedback({
+        kind: "error",
+        text: "Choose a subject that belongs to the selected education level.",
+      });
+      return;
+    }
+
     setAdding(true);
     setFeedback(null);
 
     try {
       const { data, error } = await supabase
         .from("study_tasks")
-        .insert({ owner_id: user.id, title: cleanTitle })
+        .insert({
+          owner_id: user.id,
+          title: cleanTitle,
+          education_level: selectedLevel.id,
+          subject: selectedSubject?.id ?? null,
+        })
         .select(TASK_COLUMNS)
         .single();
 
@@ -345,7 +389,14 @@ export default function StudyPlanner() {
     }
   }
 
-  const completedCount = tasks.filter((task) => task.is_done).length;
+  const availableSubjects = taskLevel
+    ? getSubjectsForLevel(taskLevel)
+    : [];
+  const visibleTasks =
+    levelFilter === "all"
+      ? tasks
+      : tasks.filter((task) => task.education_level === levelFilter);
+  const completedCount = visibleTasks.filter((task) => task.is_done).length;
 
   return (
     <main className="min-h-screen text-white p-6 md:p-8">
@@ -455,46 +506,150 @@ export default function StudyPlanner() {
                     session.
                   </p>
 
-                  <form onSubmit={handleAddTask}>
-                    <label
-                      htmlFor="new-task-title"
-                      className="mb-2 block font-semibold"
-                    >
-                      New task
-                    </label>
-                    <div className="flex flex-col sm:flex-row gap-3">
-                      <input
-                        id="new-task-title"
-                        name="task-title"
-                        type="text"
-                        value={title}
-                        onChange={(event) => setTitle(event.target.value)}
-                        maxLength={TITLE_LIMIT}
-                        disabled={adding}
-                        placeholder="Example: Revise Biology - Respiration"
-                        className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 disabled:opacity-60"
-                      />
-                      <button
-                        type="submit"
-                        disabled={adding}
-                        className="rounded-2xl bg-cyan-500 px-6 py-3 font-bold text-black transition hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-black disabled:cursor-not-allowed disabled:opacity-60"
+                  <form onSubmit={handleAddTask} className="space-y-5">
+                    <div>
+                      <label
+                        htmlFor="new-task-title"
+                        className="mb-2 block font-semibold"
                       >
-                        {adding ? "Adding task..." : "Add task"}
-                      </button>
+                        New task
+                      </label>
+                      <div className="flex flex-col sm:flex-row gap-3">
+                        <input
+                          id="new-task-title"
+                          name="task-title"
+                          type="text"
+                          value={title}
+                          onChange={(event) => setTitle(event.target.value)}
+                          maxLength={TITLE_LIMIT}
+                          disabled={adding}
+                          placeholder="Example: Revise Biology - Respiration"
+                          className="min-w-0 flex-1 rounded-2xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 disabled:opacity-60"
+                        />
+                        <button
+                          type="submit"
+                          disabled={adding}
+                          className="rounded-2xl bg-cyan-500 px-6 py-3 font-bold text-black transition hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-black disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                          {adding ? "Adding task..." : "Add task"}
+                        </button>
+                      </div>
                     </div>
+
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="task-level"
+                          className="mb-2 block font-semibold"
+                        >
+                          Education level{" "}
+                          <span className="text-cyan-300">(required)</span>
+                        </label>
+                        <select
+                          id="task-level"
+                          name="education-level"
+                          value={taskLevel}
+                          onChange={(event) => {
+                            setTaskLevel(
+                              event.target.value as EducationLevelId | "",
+                            );
+                            setTaskSubject("");
+                          }}
+                          disabled={adding}
+                          required
+                          className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 disabled:opacity-60"
+                        >
+                          <option value="">Select education level</option>
+                          {EDUCATION_LEVELS.map((level) => (
+                            <option key={level.id} value={level.id}>
+                              {level.label}
+                            </option>
+                          ))}
+                        </select>
+                        {taskLevel && (
+                          <p className="mt-2 text-sm text-gray-400">
+                            {getEducationLevel(taskLevel)?.description}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="task-subject"
+                          className="mb-2 block font-semibold"
+                        >
+                          Subject{" "}
+                          <span className="text-gray-400">(optional)</span>
+                        </label>
+                        <select
+                          id="task-subject"
+                          name="subject"
+                          value={taskSubject}
+                          onChange={(event) =>
+                            setTaskSubject(event.target.value)
+                          }
+                          disabled={adding || !taskLevel}
+                          className="w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-3 outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 disabled:opacity-60"
+                        >
+                          <option value="">General / not subject-specific</option>
+                          {availableSubjects.map((subject) => (
+                            <option key={subject.id} value={subject.id}>
+                              {subject.label}
+                            </option>
+                          ))}
+                        </select>
+                        <p className="mt-2 text-sm text-gray-400">
+                          {taskLevel
+                            ? "Subjects shown are starter options for this level."
+                            : "Choose a level to see relevant starter subjects."}
+                        </p>
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-gray-400">
+                      Our education levels and subject lists are a starter
+                      planning taxonomy, not an official curriculum mapping.
+                    </p>
                   </form>
                 </section>
 
                 <section className="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-6">
                     <h2 className="text-2xl md:text-3xl font-bold">
                       Your Study Tasks
                     </h2>
                     {tasks.length > 0 && (
-                      <p className="text-sm text-gray-400">
-                        {completedCount} of {tasks.length}{" "}
-                        {tasks.length === 1 ? "task" : "tasks"} complete
-                      </p>
+                      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:gap-4">
+                        <div>
+                          <label
+                            htmlFor="task-level-filter"
+                            className="mb-2 block text-sm font-semibold text-gray-200"
+                          >
+                            Show tasks for
+                          </label>
+                          <select
+                            id="task-level-filter"
+                            value={levelFilter}
+                            onChange={(event) =>
+                              setLevelFilter(
+                                event.target.value as EducationLevelId | "all",
+                              )
+                            }
+                            className="rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-sm outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30"
+                          >
+                            <option value="all">All education levels</option>
+                            {EDUCATION_LEVELS.map((level) => (
+                              <option key={level.id} value={level.id}>
+                                {level.shortLabel}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <p className="text-sm text-gray-400 sm:pb-2">
+                          {completedCount} of {visibleTasks.length} shown{" "}
+                          {visibleTasks.length === 1 ? "task" : "tasks"} complete
+                        </p>
+                      </div>
                     )}
                   </div>
 
@@ -503,11 +658,20 @@ export default function StudyPlanner() {
                       No study tasks yet. Add your first task above. It will
                       stay here after you reload.
                     </p>
+                  ) : visibleTasks.length === 0 ? (
+                    <p className="rounded-2xl border border-dashed border-white/15 bg-black/20 p-6 text-gray-300">
+                      No tasks tagged for{" "}
+                      {getEducationLevel(levelFilter)?.label ??
+                        "this education level"}{" "}
+                      yet. Add one above or choose another filter.
+                    </p>
                   ) : (
                     <ul className="space-y-4">
-                      {tasks.map((task) => {
+                      {visibleTasks.map((task) => {
                         const isBusy = busyTaskId === task.id;
                         const checkboxId = `task-checkbox-${task.id}`;
+                        const level = getEducationLevel(task.education_level);
+                        const subject = getSubject(task.subject);
 
                         return (
                           <li
@@ -526,16 +690,30 @@ export default function StudyPlanner() {
                                 }`}
                                 className="mt-1 h-5 w-5 shrink-0 accent-cyan-500 disabled:opacity-60"
                               />
-                              <label
-                                htmlFor={checkboxId}
-                                className={`break-words leading-relaxed ${
-                                  task.is_done
-                                    ? "line-through text-gray-400"
-                                    : "text-white"
-                                }`}
-                              >
-                                {task.title}
-                              </label>
+                              <div className="min-w-0">
+                                <label
+                                  htmlFor={checkboxId}
+                                  className={`break-words leading-relaxed ${
+                                    task.is_done
+                                      ? "line-through text-gray-400"
+                                      : "text-white"
+                                  }`}
+                                >
+                                  {task.title}
+                                </label>
+                                <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                                  <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-gray-300">
+                                    {level
+                                      ? level.label
+                                      : "General task (no level set)"}
+                                  </span>
+                                  {subject && (
+                                    <span className="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-3 py-1 text-cyan-200">
+                                      {subject.label}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
                             </div>
 
                             <div className="flex items-center gap-3 shrink-0">
