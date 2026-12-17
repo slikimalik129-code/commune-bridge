@@ -1,5 +1,14 @@
 # Commune Bridge Changelog
 
+## 2026-12-18 — Nationwide Tertiary Navigator launched
+
+- Added searchable Eswatini tertiary directory linked from the Education sidebar.
+- Covers all 47 institution and centre entries transcribed from ESHEC's registered institutions and accredited learning programmes register, updated 25 March 2026.
+- Includes 312 listed programme entries across public, government-funded, private higher education and public/private TVET categories.
+- Shows each institution's ESHEC category and registration status, including suspended-programme warnings.
+- Clearly identifies the register, last-updated date, source link and limitations; no private student records or institution results portals are accessed.
+- Detailed year/module maps and the unofficial gradebook are the next implementation stage and are not claimed as part of this directory release.
+
 ## 2026-12-18 — Education-level-aware Study Planner
 
 - Added shared starter taxonomy covering Pre-school, Primary, Junior Certificate, EGCSE, Tertiary, TVET and Adult/Professional learning.

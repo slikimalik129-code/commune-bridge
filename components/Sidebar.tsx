@@ -22,6 +22,7 @@ const sections = [
       { name: "Learning Hub", href: "/dashboard/learning-hub", emoji: "🎓" },
       { name: "Student Portal", href: "/dashboard/student", emoji: "👨‍🎓" },
       { name: "Study Planner", href: "/dashboard/study-planner", emoji: "📝" },
+      { name: "Tertiary Navigator", href: "/dashboard/tertiary", emoji: "🎓" },
       { name: "Exam Generator", href: "/dashboard/exam-generator", emoji: "📖" },
     ],
   },
