@@ -1,5 +1,11 @@
 # Commune Bridge Changelog
 
+## 2026-12-18 — Production release verified
+
+- Released the secure Study Planner to the existing Vercel Production project.
+- Production configuration includes `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (values remain private).
+- Confirmed sign-in and private Study Planner work on the live site.
+
 ## 2026-12-18 — Secure Study Planner milestone
 
 - Added Supabase email/password account creation, confirmation guidance, sign-in, session persistence, and sign-out for the Study Planner.
