@@ -1,0 +1,11 @@
+# Commune Bridge Changelog
+
+## 2026-12-18 — Secure Study Planner milestone
+
+- Added Supabase email/password account creation, confirmation guidance, sign-in, session persistence, and sign-out for the Study Planner.
+- Replaced seeded checklist tasks with private `study_tasks` records owned by the signed-in user.
+- Added validated task creation, completion toggling, deletion, loading/empty/error/success states, and request timeout handling.
+- Added database migration enabling RLS with own-row policies and no anonymous access.
+- Verified create, reload persistence, update, delete, sign-out/sign-in, and isolation between two confirmed test accounts.
+
+The earlier experimental `study_plans` table remains locked down and is not used by this release.
