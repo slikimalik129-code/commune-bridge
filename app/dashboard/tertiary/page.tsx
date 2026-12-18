@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
   ESHEC_SOURCE,
@@ -70,6 +71,18 @@ export default function TertiaryNavigatorPage() {
             Search registered higher education institutions, colleges and
             their listed learning programmes across Eswatini.
           </p>
+          <Link
+            href="/dashboard/grade-tracker"
+            className="mt-5 inline-block rounded-2xl bg-cyan-500 px-5 py-3 font-bold text-black hover:bg-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+          >
+            Open unofficial Grade Tracker
+          </Link>
+          <Link
+            href="/dashboard/tertiary/programmes"
+            className="mt-5 ml-3 inline-block rounded-2xl border border-cyan-400/40 px-5 py-3 font-semibold text-cyan-200 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-300"
+          >
+            Browse verified module maps
+          </Link>
         </header>
 
         <section

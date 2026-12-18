@@ -1,5 +1,13 @@
 # Commune Bridge Changelog
 
+## 2026-12-19 — Unofficial grade tracker and verified programme maps
+
+- Added private nationwide Grade Tracker: learners at any ESHEC-listed institution can record programme, year, modules, credits, assessment marks and weightings.
+- Added credit-weighted recorded standing, per-module recorded weighting and coverage, year filtering, deletion, loading/error/empty states and clear unofficial-use warnings. No institutional pass mark or classification is assumed.
+- Added two RLS-protected learner-owned tables with owner-only policies and assessment-to-own-module checks.
+- Added Verified Module Maps pilot with five Botho University Eswatini programmes, 40 published semesters and 202 official module rows, source links and choice-group warnings.
+- UNESWA engineering booklet module tables were located but contain material internal inconsistencies in codes and totals; they are withheld from the public catalogue pending registrar/department confirmation.
+
 ## 2026-12-18 — Nationwide Tertiary Navigator launched
 
 - Added searchable Eswatini tertiary directory linked from the Education sidebar.

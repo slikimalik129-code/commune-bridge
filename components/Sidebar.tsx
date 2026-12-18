@@ -23,6 +23,8 @@ const sections = [
       { name: "Student Portal", href: "/dashboard/student", emoji: "👨‍🎓" },
       { name: "Study Planner", href: "/dashboard/study-planner", emoji: "📝" },
       { name: "Tertiary Navigator", href: "/dashboard/tertiary", emoji: "🎓" },
+      { name: "Grade Tracker", href: "/dashboard/grade-tracker", emoji: "🧮" },
+      { name: "Verified Module Maps", href: "/dashboard/tertiary/programmes", emoji: "📚" },
       { name: "Exam Generator", href: "/dashboard/exam-generator", emoji: "📖" },
     ],
   },
